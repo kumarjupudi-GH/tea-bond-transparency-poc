@@ -1,0 +1,12 @@
+[
+  {
+    "auditId": 1001,
+    "cdn": "101801",
+    "fieldName": "issuedAmt",
+    "oldValue": "42000000",
+    "newValue": "45000000",
+    "requestedBy": "submitter@charterbond.edu",
+    "approvedBy": "tea.reviewer@tea.texas.gov",
+    "decisionStatus": "APPROVED"
+  }
+]

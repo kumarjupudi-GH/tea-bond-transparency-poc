@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEA Bond Transparency Database — POC (RFO 701-26-015)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f4f6f9; color: #1f3864; }
+    header { background: #1f3864; color: #fff; padding: 1.25rem 2rem; }
+    main { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
+    .card { background: #fff; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+    th, td { border: 1px solid #d9e1f2; padding: 0.6rem 0.75rem; text-align: left; font-size: 0.92rem; }
+    th { background: #2f5597; color: #fff; }
+    .pill { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 999px; background: #e2efda; color: #375623; font-weight: 600; font-size: 0.8rem; }
+    input, select, button { padding: 0.5rem 0.75rem; border-radius: 6px; border: 1px solid #b8c4d9; font-size: 0.92rem; }
+    button { background: #1f3864; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    .warn { margin-top: 0.75rem; padding: 0.75rem 1rem; border-left: 4px solid #b45309; background: #fffbeb; color: #78350f; display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Texas Education Agency — Bond Transparency Database POC</h1>
+    <p>RFO 701-26-015 • TEC §45.114 (SB 843) • Microsoft / .NET 10 / SQL Server 2022 Reference</p>
+  </header>
+  <main>
+    <div class="card">
+      <h2>1. LEA Search &amp; Filter (Sample Dataset)</h2>
+      <input id="searchBox" type="text" placeholder="Filter by District/Charter or CDN..." oninput="renderTable()" />
+      <select id="typeFilter" onchange="renderTable()">
+        <option value="ALL">All LEA Types</option>
+        <option value="ISD">School District (ISD)</option>
+        <option value="CHARTER">Charter School</option>
+      </select>
+      <table>
+        <thead>
+          <tr><th>CDN</th><th>LEA Name</th><th>Type</th><th>ESC</th><th>FY</th><th>I&amp;S Rate</th><th>Status</th></tr>
+        </thead>
+        <tbody id="leaBody"></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h2>2. Submission Validation Check (TEC §45.0031 Warning Preview)</h2>
+      <label>Proposed I&amp;S Tax Rate ($ per $100): <input id="isRate" type="number" step="0.01" value="0.52" oninput="checkRate()" /></label>
+      <div id="rateWarn" class="warn">Warning: Proposed I&amp;S rate exceeds typical $0.50 statutory threshold; attach voter/attestation evidence before TEA approval.</div>
+    </div>
+  </main>
+  <script>
+    const sampleData = [
+      { cdn: "057905", name: "Dallas ISD", type: "ISD", esc: "ESC 10", fy: "FY2027", rate: 0.24, status: "Published" },
+      { cdn: "227901", name: "Austin ISD", type: "ISD", esc: "ESC 13", fy: "FY2027", rate: 0.31, status: "Published" },
+      { cdn: "101801", name: "Charter Bond Academy", type: "CHARTER", esc: "ESC 04", fy: "FY2027", rate: 0.00, status: "Pending Review" }
+    ];
+    function renderTable() {
+      const q = document.getElementById("searchBox").value.toLowerCase();
+      const t = document.getElementById("typeFilter").value;
+      const body = document.getElementById("leaBody");
+      body.innerHTML = sampleData
+        .filter(r => (t === "ALL" || r.type === t) && (r.name.toLowerCase().includes(q) || r.cdn.includes(q)))
+        .map(r => `<tr><td>${r.cdn}</td><td>${r.name}</td><td>${r.type}</td><td>${r.esc}</td><td>${r.fy}</td><td>$${r.rate.toFixed(2)}</td><td><span class="pill">${r.status}</span></td></tr>`)
+        .join("");
+    }
+    function checkRate() {
+      const val = parseFloat(document.getElementById("isRate").value || "0");
+      document.getElementById("rateWarn").style.display = val > 0.50 ? "block" : "none";
+    }
+    renderTable();
+  </script>
+</body>
+</html>

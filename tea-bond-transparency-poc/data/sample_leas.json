@@ -1,0 +1,23 @@
+[
+  {
+    "cdn": "057905",
+    "leaName": "Dallas ISD",
+    "leaType": "ISD",
+    "escRegion": 10,
+    "active": true
+  },
+  {
+    "cdn": "227901",
+    "leaName": "Austin ISD",
+    "leaType": "ISD",
+    "escRegion": 13,
+    "active": true
+  },
+  {
+    "cdn": "101801",
+    "leaName": "Charter Bond Academy",
+    "leaType": "CHARTER",
+    "escRegion": 4,
+    "active": true
+  }
+]
